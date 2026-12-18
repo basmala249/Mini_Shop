@@ -26,7 +26,11 @@
         <div class="card-body">
             <h5 class="card-title"><a asp-action="Details" asp-route-id="@product.Id">@product.Name</a></h5>
             <p class="card-text">Price: @product.Price.ToString("C")</p>
-            <p class="card-text">Category: @product.Category</p>
+            <p class="card-text">
+                <a asp-action="SearchByCategory" asp-route-category="@product.Category" class="btn btn-sm btn-outline-secondary">
+                    Category: @product.Category
+                </a>
+            </p>
         </div>
     </div>
 }

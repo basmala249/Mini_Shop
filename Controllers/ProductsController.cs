@@ -33,5 +33,15 @@ public class ProductsController : Controller
         if(product == null)return NotFound();
         return View(product) ;
     }
+
+    public IActionResult SearchByCategory(string? category)
+    {
+        var matched_categories = products;
+        if(category != null)
+        {
+            matched_categories = products.FindAll(p => p.Category.Contains(category , StringComparison.OrdinalIgnoreCase));
+        }
+        return View(matched_categories);
+    }
     
 }
