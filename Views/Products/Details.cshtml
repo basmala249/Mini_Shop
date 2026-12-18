@@ -1,0 +1,16 @@
+@model Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="text-center">
+    <h1>@Model.Name</h1>
+</div>
+
+ <div class="card-body">
+            <h5 class="card-title">@Model.Name</h5>
+            <p class="card-text">Price: @Model.Price.ToString("C")</p>
+            <p class="card-text">Category: @Model.Category</p>
+            <p class="card-text">Description: @Model.Description</p>
+</div>

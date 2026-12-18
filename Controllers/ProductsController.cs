@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.ComponentModel.Design;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Mini_Shop.Models;
@@ -15,11 +16,22 @@ public class ProductsController : Controller
         new Product{Id = 4 , Name = "Product 4" , Price = 10.5m , Category = "Category C" , Description = "This product is resposible for Reflecting"},
         new Product{Id = 5 , Name = "Product 5" , Price = 100.19m , Category = "Category C" , Description = "This product is resposible for Diving"}
     };
-    public IActionResult Index()
+    public IActionResult Index(string? search)
     {
-        return View(products);
+        var matched_products = products;
+        if(search != null)
+        {
+            matched_products = products.FindAll(p => p.Name.Contains(search, StringComparison.OrdinalIgnoreCase));
+
+        }
+        return View(matched_products);
     }
 
-
+    public IActionResult Details(int id)
+    {
+        var product = products.Find(p => p.Id == id) ;
+        if(product == null)return NotFound();
+        return View(product) ;
+    }
     
 }

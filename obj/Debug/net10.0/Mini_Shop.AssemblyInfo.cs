@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Mini_Shop")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7c7fd78c13a455b9914642b02d4a7ac93a008c14")]
 [assembly: System.Reflection.AssemblyProductAttribute("Mini_Shop")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Mini_Shop")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

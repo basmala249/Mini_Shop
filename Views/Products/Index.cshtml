@@ -7,14 +7,27 @@
 <div class="text-center">
     <h1>Products Page</h1>
 </div>
+<form asp-action="Index" method="get" >
+    <input name="search" placeholder="Search products" />
+    <button type="submit">Search</button>
+</form>
 
-@foreach(var product in Model)
+@if(Model == null || Model.Count() == 0)
+{
+     <div class="card mb-3">
+        <p>No products found</p>
+    </div>
+    
+}else
+{
+    @foreach(var product in Model)
 {
     <div class="card mb-3">
         <div class="card-body">
-            <h5 class="card-title"><a asp-action="#" asp-route-id="@product.Id">@product.Name</a></h5>
+            <h5 class="card-title"><a asp-action="Details" asp-route-id="@product.Id">@product.Name</a></h5>
             <p class="card-text">Price: @product.Price.ToString("C")</p>
             <p class="card-text">Category: @product.Category</p>
         </div>
     </div>
+}
 }
